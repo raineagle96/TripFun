@@ -57,9 +57,18 @@ src/
 - **HashRouter** + `base: './'` → deploy được lên GitHub Pages, hosting tĩnh hoặc WebView.
 - Dữ liệu lưu cục bộ trên thiết bị (IndexedDB), có sao lưu / khôi phục JSON trong Cài đặt.
 
+## App Android (APK)
+
+Dự án đã gắn **Capacitor 8** (`android/`, appId `com.raineagle.tripfun`).
+
+- **Tải APK:** mỗi lần push lên `main`, GitHub Actions (`.github/workflows/android.yml`) tự build và đăng lên Release **latest** → tải `TripFun.apk`, cài trên Android (bật *Cho phép cài từ nguồn không xác định*).
+- **Build trên máy:** cần JDK 21 + Android SDK → `npm run android:apk` → `android/app/build/outputs/apk/debug/app-debug.apk`. Hoặc `npx cap open android` để mở bằng Android Studio.
+- Icon & splash sinh từ `assets/` bằng `npx @capacitor/assets generate --android`.
+- Bản hiện tại là APK *debug* (đủ để cài dùng). Muốn đưa lên Google Play cần tạo keystore và build `bundleRelease`.
+
 ## Lộ trình phát triển thành app
 
-- Đóng gói bằng **Capacitor** (`npx cap add ios android`) – code hiện tại chạy nguyên trong WebView.
+- Thêm iOS: `npx cap add ios` (cần macOS + Xcode).
 - Thêm backend (Supabase / Firebase) để đồng bộ nhiều thiết bị và chia sẻ chuyến đi cho cả nhóm.
 - Chuyển gọi Google API qua server (proxy) để giấu API key.
 - Thông báo nhắc lịch, chế độ offline (service worker).

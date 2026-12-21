@@ -9,9 +9,13 @@
     "build": "tsc -b && vite build",
     "build:single": "tsc -b && vite build --mode single",
     "preview": "vite preview",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "android:sync": "npm run build && cap sync android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
     "idb-keyval": "^6.2.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.460.0",
@@ -20,6 +24,7 @@
     "react-router-dom": "^7.0.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
     "@types/leaflet": "^1.9.12",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
