@@ -1,0 +1,10 @@
+{
+  "name": "TripFun",
+  "short_name": "TripFun",
+  "description": "Quản lý chuyến du lịch cá nhân",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef1ea",
+  "theme_color": "#4a7a52",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
